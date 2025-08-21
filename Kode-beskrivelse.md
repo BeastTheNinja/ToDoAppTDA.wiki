@@ -10,9 +10,7 @@ Du kan finde mit kode design her under [FlowChart til kode design](https://www.f
 
 ### appLoading kræver data navn
 * hent data fra local storage med det tilsendte navn
-* er der data?
-* hvis der er data send til evaluteData
-* hvis der er ikke data lav "ny" data sæt gem data og send til evaluateData
+* send resultatet videre til evaluateData
 
 ### evaluateData
 * modtag data
