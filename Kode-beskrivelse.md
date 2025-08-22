@@ -8,42 +8,45 @@
 ## Flowcharts
 Du kan finde mit kode design her under [FlowChart til kode design](https://www.figma.com/board/LlJWu2fRGwEU6n1LFTXmdn/ToDoApp?node-id=0-1&p=f&t=fAJLy051BaphA2Qv-0)
 
-### appLoading kræver data navn
-* hent data fra local storage med det tilsendte navn
-* send resultatet videre til evaluateData
 
-### evaluateData
-* modtag data
-* tjek om det kan bruges
-* hvis ja load page
-* hvis nej load page med tomt side der siger lav ny liste
+* function ppLoading(name):
+*     data = hentFraLocalStorage(name)
+*     evaluateData(data)
 
-### homepageLoad
-* modtag data fra evaluateData
-* lav et loop lav eksisterende side fra data 
-* ellers lav ny side 
+* function evaluateData(data, type):
+*     if data er gyldigt:
+*         if type == "homepage":
+*             loadHomepage(data)
+*         else if type == "darklight":
+*             loadDarkLight(data)
+*         else:
+*             loadSide(data)
+*     else:
+*         if type == "homepage":
+*             visTomSide("Lav ny liste")
+*         else if type == "darklight":
+*             opretStandardTema()
+*         else:
+*             visTomSide()
 
-### liste (eksiterende data)
-* hent data fra local storage
-* send resultatet videre til evaluateData
+* function loadHomepage(data):
+*     for hver liste i data:
+*         lavListeSide(liste)
+*     hvis ingen data:
+*         lavNyListeSide()
 
-### darklightMode
-* hent data fra localstorage med det tilsendte
-* send resultatet til evaluateData
+* function addListe():
+*     data = hentFraLocalStorage("liste")
+*     evaluateData(data, "liste")
 
-### evaluateData (darklightMode)
-* modtag data
-* tjek om det kan bruges
-* hvis ja start side med det gemte data
-* hvis nej lav nyt data sæt gem det, og skift farve
+* function settings():
+*     data = hentFraLocalStorage("settings")
+*     evaluateData(data, "settings")
 
-### addListe (knap)
-* hent data fra local storage
-* send resultatet videre til evaluateData
+* function darklightMode():
+*     data = hentFraLocalStorage("darklight")
+*     evaluateData(data, "darklight")
 
-### settings (knap)
-* hent data fra local storage
-* send resultatet videre til evaluateData
 
 
 
