@@ -8,45 +8,42 @@
 ## Flowcharts
 Du kan finde mit kode design her under [FlowChart til kode design](https://www.figma.com/board/LlJWu2fRGwEU6n1LFTXmdn/ToDoApp?node-id=0-1&p=f&t=fAJLy051BaphA2Qv-0)
 
+* start App
 
-* function ppLoading(name):
-*     data = hentFraLocalStorage(name)
-*     evaluateData(data)
+* function ppLoading():
+*     visLoadingScreen()
+*     data = hentFraLocalStorage("homepageData")
+*     evaluateData(data, "homepage")
+
+* function handleButton(type, key):
+*     data = hentFraLocalStorage(key)
+*     evaluateData(data, type)
 
 * function evaluateData(data, type):
-*     if data er gyldigt:
-*         if type == "homepage":
+*     hvis data er gyldigt:
+*         hvis type == "homepage":
 *             loadHomepage(data)
-*         else if type == "darklight":
+*         hvis type == "darklight":
 *             loadDarkLight(data)
-*         else:
-*             loadSide(data)
-*     else:
-*         if type == "homepage":
+*         hvis type == "liste":
+*             loadListe(data)
+*         hvis type == "settings":
+*             loadSettings(data)
+*     ellers:
+*         hvis type == "homepage":
 *             visTomSide("Lav ny liste")
-*         else if type == "darklight":
+*         hvis type == "darklight":
 *             opretStandardTema()
-*         else:
+*         ellers:
 *             visTomSide()
 
 * function loadHomepage(data):
+*     skjulLoadingScreen()
 *     for hver liste i data:
 *         lavListeSide(liste)
 *     hvis ingen data:
 *         lavNyListeSide()
 
-* function addListe():
-*     data = hentFraLocalStorage("liste")
-*     evaluateData(data, "liste")
-
-* function settings():
-*     data = hentFraLocalStorage("settings")
-*     evaluateData(data, "settings")
-
-* function darklightMode():
-*     data = hentFraLocalStorage("darklight")
-*     evaluateData(data, "darklight")
-
-
-
-
+* knap "Tilføj liste" → handleButton("liste", "listeData")
+* knap "Indstillinger" → handleButton("settings", "settingsData")
+* knap "Dark/Light mode" → handleButton("darklight", "themeData")
